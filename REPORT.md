@@ -20,8 +20,9 @@ Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summar
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | baseline | 0 | 0.704 | 0.837 | 0.828 | 0.832 | 0.901 | 0.465 | 0.744 |
 | round0 | 20 | 0.769 | 0.874 | 0.838 | 0.856 | 0.921 | 0.712 | 0.673 |
+| round1 | 35 | 0.772 | 0.863 | 0.889 | 0.876 | 0.948 | 0.643 | 0.724 |
 
-Kết quả hiện có: baseline và round0. Round1, round2 chưa train.
+Kết quả hiện có: baseline, round0 và round1. Round2 chưa train.
 
 ## 3. Từng vòng active learning
 
@@ -29,7 +30,7 @@ Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box t
 
 | Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
 |---|---:|---|---|
-| round1 | … | … | … |
+| round1 | 15 / 15 | 49 / 9 / 0 / 8 / 9 | `d19_089.jpg`: uncertainty 0,9820, ánh nắng chói, xe đỗ dọc đường và xe nhỏ ở xa; giả thuyết: chênh sáng và vật nhỏ làm model kém chắc chắn. `d19_250.jpg`: uncertainty 0,9359. Điểm lấy từ `results/round0/scores.csv`. |
 | round2 | … | … | … |
 
 Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
